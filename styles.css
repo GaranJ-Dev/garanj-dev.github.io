@@ -831,3 +831,6 @@ footer > p {
 - shrink projects scroll bar and make it not touch the edges
 - add footer
 */
+.next-up-content + .next-up-content {
+    margin-top: 3rem;
+}
