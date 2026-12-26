@@ -17,11 +17,40 @@ a { color: #ff6347; }
 .skills figure { font-size: 12px; }
 .skills img { width: 34px; height: 34px; object-fit: contain; }
 
-/* Pixel border: squares gather when a card arrives and scatter when it leaves */
-.px { position: absolute; width: 8px; height: 8px; margin: -4px; background: #ff6347; pointer-events: none;
-    opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); transition: transform 0.6s var(--wait), opacity 0.6s var(--wait); }
+/* Pixels only show while a card is arriving or leaving */
+.px { position: absolute; width: 8px; height: 8px; margin: -4px; background: #ff6347; pointer-events: none; opacity: 0; }
 .px:nth-of-type(3n) { background: #4a8c8c; }
-.panel.show .px { opacity: 1; transform: none; }
+.panel.show .px { animation: gather 0.8s var(--wait) ease-out both; }
+.panel.gone .px { animation: scatter 0.6s var(--wait) ease-in both; }
+.panel.gone { transition-duration: 0.8s; }
+@keyframes gather {
+    0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes scatter {
+    0% { opacity: 0; transform: none; }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+/* Floating skill icons, timed like the static page */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.skills { padding-top: 12px; }
+.skills img { animation: float 8s ease-in-out infinite; }
+.skills figure:nth-child(2) img { animation-delay: .2s; }
+.skills figure:nth-child(3) img { animation-delay: .4s; }
+.skills figure:nth-child(4) img { animation-delay: 1.1s; }
+.skills figure:nth-child(5) img { animation-delay: .55s; }
+.skills figure:nth-child(6) img { animation-delay: .4s; }
+.skills figure:nth-child(7) img { animation-delay: .1s; }
+.skills figure:nth-child(8) img { animation-delay: 1.25s; }
+.skills figure:nth-child(9) img { animation-delay: .26s; }
+.skills figure:nth-child(10) img { animation-delay: .62s; }
+.skills figure:nth-child(11) img { animation-delay: 1.13s; }
+.skills figure:nth-child(12) img { animation-delay: .5s; }
+.skills figure:nth-child(13) img { animation-delay: .76s; }
+.skills figure:hover img { animation-play-state: paused; }
 
 #hint { position: fixed; left: 50%; top: 14px; z-index: 2; transform: translateX(-50%); white-space: nowrap; font-size: 14px;
     background: rgba(47, 79, 79, 0.6); border: 1px solid rgba(255, 99, 71, 0.6); border-radius: 999px; padding: 6px 16px; pointer-events: none; }
@@ -34,4 +63,5 @@ button[aria-pressed="true"] { background: #ff6347; color: #1c2024; font-weight: 
 .no-3d #board, .no-3d #track, .no-3d .meter, .no-3d #hint, .no-3d .px { display: none; }
 .no-3d .panel { position: static; opacity: 1; visibility: visible; transform: none; margin: 30px auto 80px; }
 .no-3d #fork { display: none; }
-@media (prefers-reduced-motion: reduce) { .panel, .px { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; }
+    .panel .px, .skills img { animation: none !important; } }

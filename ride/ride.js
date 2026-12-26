@@ -217,7 +217,10 @@ function updatePanels() {
     for (const panel of document.querySelectorAll('.panel')) {
         const { from, to, route: only } = panel.dataset;
         const inRange = progress >= Number(from) && progress <= Number(to);
-        panel.classList.toggle('show', inRange && (!only || only === route));
+        const show = inRange && (!only || only === route);
+        if (show) panel.classList.remove('gone');
+        else if (panel.classList.contains('show')) panel.classList.add('gone');
+        panel.classList.toggle('show', show);
     }
     fill.style.width = `${progress * 100}%`;
     const hint = document.getElementById('hint');
