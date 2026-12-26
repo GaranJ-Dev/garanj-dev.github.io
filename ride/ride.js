@@ -1,5 +1,99 @@
 import * as THREE from './vendor/three.module.js';
 
+// Cards are built from the main page, so text only needs updating there
+const site = new URL('../', window.location.href);
+const main = document.querySelector('main');
+const last = main.lastElementChild;
+
+function card(nodes, from, to, only) {
+    const panel = document.createElement('section');
+    panel.className = 'panel';
+    Object.assign(panel.dataset, { from, to });
+    if (only) panel.dataset.route = only;
+    panel.append(...nodes);
+    main.insertBefore(panel, last);
+    addPixels(panel);
+}
+
+function addPixels(panel) {
+    for (let i = 0; i < 72; i++) {
+        const px = document.createElement('i');
+        px.className = 'px';
+        px.setAttribute('aria-hidden', 'true');
+        const side = i % 4;
+        const along = `${((Math.floor(i / 4) + Math.random() * 0.6) / 18) * 100}%`;
+        px.style.left = side === 1 ? '100%' : side === 3 ? '0' : along;
+        px.style.top = side === 0 ? '0' : side === 2 ? '100%' : along;
+        px.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
+        px.style.setProperty('--dy', `${(Math.random() - 0.5) * 90}px`);
+        px.style.setProperty('--wait', `${Math.random() * 0.25}s`);
+        panel.append(px);
+    }
+}
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+}
+
+function picture(img, className) {
+    const copy = element('img', '', className);
+    copy.src = new URL(img.getAttribute('src').trim().replace(/^\//, ''), site);
+    copy.alt = img.alt;
+    return copy;
+}
+
+const paragraphs = (nodes) => [...nodes].map((p) => element('p', p.textContent.trim()));
+
+async function buildCards() {
+    const response = await fetch(site);
+    if (!response.ok) throw new Error(`Main page returned ${response.status}`);
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+
+    const next = page.querySelector('#next-up .next-up-content');
+    card([element('h2', `Next Up: ${next.querySelector('h3').textContent}`), ...paragraphs(next.querySelectorAll('p'))], 0.07, 0.14);
+
+    page.querySelectorAll('#work .next-up-content').forEach((job, i) => {
+        card([element('h2', job.querySelector('h3').textContent), ...paragraphs(job.querySelectorAll('p'))], 0.17 + i * 0.09, 0.24 + i * 0.09);
+    });
+
+    const projects = page.querySelectorAll('.project');
+    const slot = 0.36 / projects.length;
+    projects.forEach((project, i) => {
+        const nodes = [element('h2', project.querySelector('h3').textContent)];
+        const img = project.querySelector('img');
+        if (img) nodes.push(picture(img, 'shot'));
+        nodes.push(...paragraphs(project.querySelectorAll('.card-content p')));
+        const link = project.querySelector('a.more-info');
+        if (link) {
+            const a = element('a', 'More info →');
+            a.href = link.href;
+            const line = element('p');
+            line.append(a);
+            nodes.push(line);
+        }
+        card(nodes, 0.56 + i * slot, 0.56 + (i + 0.8) * slot, 'projects');
+    });
+
+    const grid = element('div', '', 'skills');
+    page.querySelectorAll('#skills .skill').forEach((skill) => {
+        const figure = element('figure');
+        const name = skill.querySelector('.label').innerHTML.replace(/<br>-?/g, skill.textContent.includes('script') ? '' : ' ');
+        figure.append(picture(skill.querySelector('img'), ''), element('figcaption', name.trim()));
+        grid.append(figure);
+    });
+    card([element('h2', 'Skills'), grid], 0.56, 0.9, 'skills');
+}
+
+main.querySelectorAll('.panel').forEach(addPixels);
+buildCards().catch((error) => {
+    console.error(error);
+    document.getElementById('hint').textContent = 'Cards failed to load. Try the Static view.';
+});
+
+
 const canvas = document.getElementById('board');
 let renderer;
 try {
@@ -108,7 +202,6 @@ const ball = spark(1.1);
 const tail = Array.from({ length: 14 }, (_, i) => spark(0.6 - i * 0.04));
 
 // Scroll = distance travelled
-const panels = [...document.querySelectorAll('.panel')];
 const fill = document.getElementById('fill');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let progress = 0;
@@ -121,12 +214,16 @@ function target() {
 }
 
 function updatePanels() {
-    for (const panel of panels) {
+    for (const panel of document.querySelectorAll('.panel')) {
         const { from, to, route: only } = panel.dataset;
         const inRange = progress >= Number(from) && progress <= Number(to);
         panel.classList.toggle('show', inRange && (!only || only === route));
     }
     fill.style.width = `${progress * 100}%`;
+    const hint = document.getElementById('hint');
+    hint.hidden = progress > 0.95;
+    if (document.getElementById('fork').classList.contains('show')) hint.textContent = 'Pick a path, then keep scrolling ↓';
+    else if (!hint.textContent.startsWith('Cards')) hint.textContent = 'Scroll to uncover more ↓';
 }
 
 // Where is a given scroll amount on the current route?
