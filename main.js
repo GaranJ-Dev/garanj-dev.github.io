@@ -134,3 +134,29 @@ document.querySelectorAll('a[href^="http"]').forEach(link => {
   link.setAttribute('target', '_blank');
   link.setAttribute('rel', 'noopener noreferrer');
 });
+
+// "Kick it up a notch" popup: shows once per visit, after a short look around
+const boost = document.getElementById("boost-modal");
+
+function seenBoost() {
+  try { return sessionStorage.getItem("boostSeen") === "yes"; } catch { return false; }
+}
+
+function closeBoost() {
+  boost.style.display = "none";
+}
+
+if (!seenBoost()) {
+  setTimeout(() => {
+    // Don't interrupt someone who is using the contact form
+    if (document.getElementById("contact-modal").style.display === "flex") return;
+    boost.style.display = "flex";
+    try { sessionStorage.setItem("boostSeen", "yes"); } catch {}
+    window.gtag?.("event", "boost_shown");
+  }, 6000);
+}
+
+document.getElementById("boost-no").addEventListener("click", closeBoost);
+document.getElementById("boost-yes").addEventListener("click", () => window.gtag?.("event", "boost_accepted"));
+boost.addEventListener("click", (e) => { if (e.target === boost) closeBoost(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBoost(); });

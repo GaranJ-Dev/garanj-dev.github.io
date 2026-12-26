@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LHC07805M"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9LHC07805M');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power the Board | Garan Johnson</title>
+    <link rel="stylesheet" href="ride.css">
+</head>
+<body>
+    <canvas id="board" aria-hidden="true"></canvas>
+    <a class="exit" href="../">Skip to main site</a>
+    <div class="meter" aria-hidden="true"><span id="fill"></span></div>
+
+    <main>
+        <section class="panel show" data-from="0" data-to="0.08">
+            <h1>Garan Johnson</h1>
+            <p>Power the board. Scroll to fly.</p>
+        </section>
+        <section class="panel" data-from="0.13" data-to="0.27">
+            <h2>Next Up: Mi Turno</h2>
+            <p>An AI-focused app I'm currently building. It's still in progress, with more details coming soon.</p>
+        </section>
+        <section class="panel" data-from="0.3" data-to="0.45">
+            <h2>Experience</h2>
+            <p><strong>Frontend Intern, 4WeekQTR</strong><br>Working on an AI-focused app that is still in progress.</p>
+            <p><strong>Lead Facilitator, Access to Access</strong><br>Mentoring middle school students in tech.</p>
+        </section>
+        <section class="panel choice" id="fork" data-from="0.42" data-to="0.53">
+            <h2>Fork in the circuit</h2>
+            <p>Pick a path (or use the arrow keys).</p>
+            <button id="go-projects" aria-pressed="true">&larr; Projects</button>
+            <button id="go-skills" aria-pressed="false">Skills &rarr;</button>
+        </section>
+        <section class="panel" data-from="0.64" data-to="0.8" data-route="projects">
+            <h2>Projects</h2>
+            <p><a href="https://github.com/GaranJ-Dev/public-dashboard">Modular Dashboard</a>: React, Tailwind and REST APIs.</p>
+            <p><a href="https://github.com/GaranJ-Dev/Pi-Pico-Weather-Widget">Pico W Weather Widget</a>: MicroPython and pixel art.</p>
+            <p>Raspberry Pi NAS: self-hosted cloud storage.</p>
+        </section>
+        <section class="panel" data-from="0.64" data-to="0.8" data-route="skills">
+            <h2>Skills</h2>
+            <p>HTML5, CSS, JavaScript, React, Node.js, Tailwind, Figma, Git, GitHub, Visual Studio, Azure, Linux, Raspberry Pi</p>
+        </section>
+        <section class="panel" data-from="0.9" data-to="1">
+            <h2>Board powered</h2>
+            <p><a href="https://www.linkedin.com/in/garan-johnson/">LinkedIn</a> · <a href="https://github.com/GaranJ-Dev">GitHub</a> · <a href="/GaranJResume.pdf">Resume</a></p>
+            <p><button id="again">Ride again</button> <a href="../">Main site</a></p>
+        </section>
+    </main>
+
+    <div id="track"></div>
+    <script type="module" src="ride.js"></script>
+</body>
+</html>
