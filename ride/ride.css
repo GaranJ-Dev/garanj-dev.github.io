@@ -54,10 +54,6 @@ a { color: #ff6347; }
 
 #hint { position: fixed; left: 50%; top: 14px; z-index: 2; transform: translateX(-50%); white-space: nowrap; font-size: 14px;
     background: rgba(47, 79, 79, 0.6); border: 1px solid rgba(255, 99, 71, 0.6); border-radius: 999px; padding: 6px 16px; pointer-events: none; }
-.mode-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 3; display: flex; overflow: hidden; background: #2f4f4f;
-    border: 2px solid #ff6347; border-radius: 999px; font-size: 14px; }
-.mode-toggle a, .mode-toggle span { padding: 8px 14px; color: #f0f0f0; text-decoration: none; }
-.mode-toggle span { background: #ff6347; color: #1c2024; font-weight: bold; }
 button { font: inherit; cursor: pointer; margin: 10px 6px 0; padding: 8px 16px; border-radius: 8px; border: 2px solid #ff6347; background: transparent; color: #f0f0f0; }
 button[aria-pressed="true"] { background: #ff6347; color: #1c2024; font-weight: bold; }
 .no-3d #board, .no-3d #track, .no-3d .meter, .no-3d #hint, .no-3d .px { display: none; }

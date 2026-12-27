@@ -160,3 +160,18 @@ document.getElementById("boost-no").addEventListener("click", closeBoost);
 document.getElementById("boost-yes").addEventListener("click", () => window.gtag?.("event", "boost_accepted"));
 boost.addEventListener("click", (e) => { if (e.target === boost) closeBoost(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBoost(); });
+
+// Lift the mode toggle above the footer so it never covers the social links
+const modeToggle = document.querySelector(".mode-toggle");
+const siteFooter = document.querySelector("footer");
+
+function placeToggle() {
+  const overlap = window.innerHeight - siteFooter.getBoundingClientRect().top;
+  modeToggle.style.bottom = `${Math.max(0, overlap) + 12}px`;
+}
+
+window.addEventListener("scroll", placeToggle, { passive: true });
+window.addEventListener("resize", placeToggle);
+window.addEventListener("load", placeToggle);
+// Sections can open and close, which moves the footer
+new ResizeObserver(placeToggle).observe(document.body);
